@@ -1,0 +1,27 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "d1-rest-ai-chat",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-03-03",
+    "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "ai-chat",
+          "database_id": "e5afafb2-1763-4eb5-84ee-d9fc8cc2482d"
+        }
+    ],
+    "secrets_store_secrets": [
+        {
+            "store_id": "cfc972a0eb72415795b2a0fc92f6f04e",
+            "binding": "SECRET",
+            "secret_name": "ai-chat"
+        }
+    ],
+	"observability": {
+		"enabled": true
+	}
+}
